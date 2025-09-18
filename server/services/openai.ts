@@ -434,6 +434,14 @@ function generateDemoWebsite(options: WebsiteGenerationOptions): GeneratedWebsit
 }
 
 export async function generateWebsite(options: WebsiteGenerationOptions): Promise<GeneratedWebsite> {
+  // Check if we have a valid OpenAI API key
+  const apiKey = process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR;
+  
+  if (!apiKey || apiKey === "default_key" || apiKey === "your_openai_api_key_here") {
+    console.log("No valid OpenAI API key found, using demo mode");
+    return generateDemoWebsite(options);
+  }
+
   const prompt = `
 You are an expert web developer and designer. Generate a complete, professional website based on the following requirements:
 
@@ -518,12 +526,16 @@ Make the design modern, professional, and visually appealing. Use contemporary w
     if (error instanceof Error && (
       error.message.includes('quota') || 
       error.message.includes('insufficient_quota') ||
-      error.message.includes('429')
+      error.message.includes('429') ||
+      error.message.includes('401') ||
+      error.message.includes('403')
     )) {
-      console.log("Using demo mode due to API quota limitations");
+      console.log("Using demo mode due to API limitations");
       return generateDemoWebsite(options);
     }
     
-    throw new Error("Failed to generate website: " + (error as Error).message);
+    // For any other error, also fall back to demo
+    console.log("Using demo mode due to unexpected error");
+    return generateDemoWebsite(options);
   }
 }
