@@ -46,11 +46,11 @@ export default function Home() {
         {/* Hero Section */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-            Generate Beautiful Websites with
+            AI AGENT  WEBSITE GENERATOR
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> AI Magic</span>
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
-            Simply describe your vision, and our AI will create a complete, responsive website with navigation, content, and styling in seconds.
+            CREATED BY AI AND INFORMATIC FACULTY, NEAR EAST UNIVERSITY.
           </p>
         </div>
 
